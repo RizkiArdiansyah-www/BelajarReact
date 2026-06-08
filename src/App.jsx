@@ -9,7 +9,7 @@ function App() {
   const [showList, setShowList] = useState(false)
 
   useEffect(() => {
-    fetch('https://api.jikan.moe/v4/top/anime?limit=12')
+    fetch('https://api.jikan.moe/v4/top/anime?limit=16')
       .then(res => res.json())
       .then(data => {
         setAnimeList(data.data)
@@ -18,7 +18,7 @@ function App() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-gray-950">
+    <div className="min-h-screen bg-blue-950">
       <Navbar title="AnimeKu 🎌" />
 
       <HeroSection
@@ -32,7 +32,7 @@ function App() {
           <h2 className="text-white text-2xl font-bold mb-6 text-center">🏆 Top Anime</h2>
 
           {loading ? (
-            <p className="text-center text-gray-400">Loading...</p>
+            <p className="text-center text-blue-300/60">Loading...</p>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
               {animeList.map(anime => (
